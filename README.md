@@ -1,7 +1,7 @@
 # AvioWeave Charts
 
-> **Working codename — not yet confirmed by Lewis.** Ported as-is from `@kognabo/charts`
-> (git.lewismoten.com, kognabo org); the AvioWeave name/scope hasn't been reviewed by Lewis yet.
+Ported as-is from `@kognabo/charts`
+(git.lewismoten.com, kognabo org).
 
 Chart scale, tick, series-layout, theming, transition/animation and audio-spectrum helpers, for
 building small canvas/SVG charts without a charting framework. Framework-agnostic: no React,
