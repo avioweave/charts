@@ -1,5 +1,8 @@
 # AvioWeave Charts
 
+<img src="icon.svg" width="72" height="72" alt="icon" align="right">
+
+
 Ported as-is from `@kognabo/charts`
 (git.lewismoten.com, kognabo org).
 
