@@ -1,0 +1,118 @@
+import type { ChartTheme } from './chart-theme-types.ts';
+
+export const MIDNIGHT_THEME: ChartTheme = {
+  name: 'midnight',
+  background: '#09101f',
+  surface: '#111b2e',
+  grid: 'rgba(232, 238, 252, 0.12)',
+  frame: 'rgba(232, 238, 252, 0.3)',
+  axis: 'rgba(232, 238, 252, 0.65)',
+  text: '#e8eefc',
+  marker: '#f7c66a',
+  point: 'rgba(111, 194, 225, 0.58)',
+  positive: '#8ee08a',
+  negative: '#e98d8d',
+  warning: '#f7c66a',
+  selection: 'rgba(111, 194, 225, 0.3)',
+  glow: 'rgba(111, 194, 225, 0.15)',
+  palette: [
+    '#6fc2e1',
+    '#f7c66a',
+    '#8ee08a',
+    '#e98d8d',
+    '#b79bf0',
+    '#7fd8c4',
+    '#f2a2d0',
+    '#c9d46e',
+  ],
+};
+
+export const DAYLIGHT_THEME: ChartTheme = {
+  name: 'daylight',
+  background: '#ffffff',
+  surface: '#f5f6f8',
+  grid: 'rgba(30, 40, 60, 0.1)',
+  frame: 'rgba(30, 40, 60, 0.25)',
+  axis: 'rgba(30, 40, 60, 0.7)',
+  text: '#1e283c',
+  marker: '#d4850a',
+  point: 'rgba(40, 120, 180, 0.6)',
+  positive: '#2e8b3a',
+  negative: '#c13030',
+  warning: '#d4850a',
+  selection: 'rgba(40, 120, 180, 0.2)',
+  glow: 'rgba(40, 120, 180, 0.1)',
+  palette: [
+    '#2878b4',
+    '#d4850a',
+    '#2e8b3a',
+    '#c13030',
+    '#7b4db8',
+    '#1a9e7e',
+    '#c94898',
+    '#8b9a20',
+  ],
+};
+
+export const EMBER_THEME: ChartTheme = {
+  name: 'ember',
+  background: '#1a0e0a',
+  surface: '#251510',
+  grid: 'rgba(255, 180, 120, 0.1)',
+  frame: 'rgba(255, 180, 120, 0.25)',
+  axis: 'rgba(255, 200, 150, 0.6)',
+  text: '#ffd8b8',
+  marker: '#ff9040',
+  point: 'rgba(255, 140, 60, 0.55)',
+  positive: '#80cc60',
+  negative: '#ff5040',
+  warning: '#ffb040',
+  selection: 'rgba(255, 140, 60, 0.25)',
+  glow: 'rgba(255, 100, 30, 0.15)',
+  palette: [
+    '#ff8c3c',
+    '#ffb840',
+    '#ff5c40',
+    '#e0604c',
+    '#cc8844',
+    '#ff704c',
+    '#d49030',
+    '#b86040',
+  ],
+};
+
+export const FOREST_THEME: ChartTheme = {
+  name: 'forest',
+  background: '#0a1410',
+  surface: '#122018',
+  grid: 'rgba(160, 220, 180, 0.1)',
+  frame: 'rgba(160, 220, 180, 0.25)',
+  axis: 'rgba(180, 230, 200, 0.6)',
+  text: '#c8e8d4',
+  marker: '#e8d060',
+  point: 'rgba(80, 200, 140, 0.55)',
+  positive: '#60d880',
+  negative: '#d85050',
+  warning: '#e8d060',
+  selection: 'rgba(80, 200, 140, 0.25)',
+  glow: 'rgba(60, 180, 120, 0.15)',
+  palette: [
+    '#50c88c',
+    '#e8d060',
+    '#40a8e0',
+    '#d87050',
+    '#90b848',
+    '#60d8b0',
+    '#c890e0',
+    '#a8c848',
+  ],
+};
+
+export const BUILTIN_THEMES: ReadonlyMap<string, ChartTheme> = new Map([
+  ['midnight', MIDNIGHT_THEME],
+  ['daylight', DAYLIGHT_THEME],
+  ['ember', EMBER_THEME],
+  ['forest', FOREST_THEME],
+]);
+
+export const DEFAULT_THEME: ChartTheme = { ...MIDNIGHT_THEME };
