@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AvioWeave Charts demo</title>
+<meta name="description" content="Chart scale, tick, series layout, theme, transition and audio-spectrum helpers for AvioWeave surfaces, exercised against every canvas renderer: bar, line/area, pie, scatter, heatmap and spectrum.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AvioWeave Charts">
+<meta property="og:description" content="Chart scale, tick, series layout, theme, transition and audio-spectrum helpers for AvioWeave surfaces, exercised against every canvas renderer.">
+<meta property="og:url" content="https://avioweave.github.io/charts/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AvioWeave Charts">
+<meta name="twitter:description" content="Chart scale, tick, series layout, theme, transition and audio-spectrum helpers for AvioWeave surfaces.">
+<link rel="stylesheet" href="demo.css">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+</head>
+<body>
+<header>
+  <h1>AvioWeave Charts <small>demo</small></h1>
+  <p class="lede">Every canvas renderer in <code>@avioweave/charts</code> against live data: bar, line/area,
+    pie, scatter, heatmap and an animated audio spectrum. <a href="https://github.com/avioweave/charts#readme">How to use it</a></p>
+</header>
+<main>
+  <aside class="side">
+    <fieldset class="grp">
+      <legend>Theme</legend>
+      <label>Palette <select id="theme">
+        <option value="midnight">Midnight</option>
+        <option value="daylight">Daylight</option>
+        <option value="ember">Ember</option>
+        <option value="forest">Forest</option>
+      </select></label>
+      <p style="font-size:11px;opacity:.75;margin:6px 0 0">Every panel below re-renders with <code>resolveChartTheme()</code> +
+        <code>themeToChartColors()</code> passed straight into each <code>draw*</code> call's <code>colors</code> argument
+        &mdash; no CSS variable indirection.</p>
+    </fieldset>
+    <fieldset class="grp">
+      <legend>Bar chart</legend>
+      <label>Layout <select id="barLayout"><option value="grouped">Grouped</option><option value="stacked">Stacked</option></select></label>
+      <label>Axis <select id="barOrient"><option value="vertical">Vertical</option><option value="horizontal">Horizontal</option></select></label>
+      <label class="row"><input type="checkbox" id="barColorByCat"> Color by category</label>
+    </fieldset>
+    <fieldset class="grp">
+      <legend>Line / area</legend>
+      <label class="row"><input type="checkbox" id="lineArea" checked> Filled area</label>
+      <label class="row"><input type="checkbox" id="lineMarkers" checked> Point markers</label>
+      <label>New leg <button type="button" id="lineKick">Fly another leg</button></label>
+      <p style="font-size:11px;opacity:.75;margin:6px 0 0">Updates run through <code>createTransitionController</code> +
+        <code>resolveEasing('easeOutCubic')</code> &mdash; altitude/airspeed glide to each new leg instead of snapping.</p>
+    </fieldset>
+    <fieldset class="grp">
+      <legend>Spectrum analyzer</legend>
+      <label>Mode <select id="specMode"><option value="bars">Bars</option><option value="curve">Curve</option><option value="mirror">Mirror</option></select></label>
+      <label class="row"><input type="checkbox" id="specPeak" checked> Peak hold</label>
+      <label class="row"><input type="checkbox" id="specDb" checked> dB scale</label>
+      <label class="row"><input type="checkbox" id="specLabels"> Band labels</label>
+    </fieldset>
+    <fieldset class="grp">
+      <legend>Pie / donut</legend>
+      <label class="row"><input type="checkbox" id="pieHollow" checked> Donut (hollow center)</label>
+      <label class="row"><input type="checkbox" id="pieLegend" checked> Legend</label>
+    </fieldset>
+  </aside>
+  <section class="panels">
+    <div class="panel">
+      <h2>Bar chart <code>drawBarChart</code></h2>
+      <canvas id="barCanvas" width="360" height="220" aria-label="Bar chart of fuel burn by flight phase for two tail numbers"></canvas>
+    </div>
+    <div class="panel">
+      <h2>Line + area <code>drawLineChart</code></h2>
+      <canvas id="lineCanvas" width="360" height="220" aria-label="Line chart of altitude and airspeed over a flight leg"></canvas>
+      <details class="a11y">
+        <summary>Accessible data table &amp; summary (buildChartDataTable / buildChartSummary)</summary>
+        <p class="summary" id="lineSummary" aria-live="polite"></p>
+        <div class="sr-table" id="lineTable"></div>
+      </details>
+    </div>
+    <div class="panel">
+      <h2>Pie / donut <code>drawPieChart</code></h2>
+      <canvas id="pieCanvas" width="360" height="220" aria-label="Donut chart of fuel distribution across tanks"></canvas>
+    </div>
+    <div class="panel">
+      <h2>Scatter <code>drawScatterPlot</code> + <code>hitTestChart</code></h2>
+      <canvas id="scatterCanvas" width="360" height="220" aria-label="Scatter plot of descent rate versus airspeed samples"></canvas>
+      <div class="tooltip" id="scatterTip" hidden></div>
+    </div>
+    <div class="panel">
+      <h2>Heatmap <code>drawHeatmap</code> + <code>sampleHeatmapGrid</code></h2>
+      <canvas id="heatCanvas" width="360" height="220" aria-label="Heatmap of simulated turbulence intensity over a route grid"></canvas>
+    </div>
+    <div class="panel">
+      <h2>Spectrum <code>analyzeSpectrum</code> + <code>drawSpectrum</code></h2>
+      <canvas id="specCanvas" width="360" height="220" aria-label="Animated audio spectrum analyzer across frequency bands"></canvas>
+    </div>
+  </section>
+</main>
+<script type="module" src="demo.js"></script>
+</body>
+</html>
